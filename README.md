@@ -24,7 +24,7 @@
 
 ## Real-World Dashcam Demonstration
 
-Real 4K dashcam footage captured at an urban intersection in Seattle (2024-03-10, 15:13:24 to 15:14:26), processed with YOLO11n detection, optical-flow stationarity estimation, signal-head color classification, and deterministic Rust blockage rules. The ego vehicle holds at the stop line for 32 seconds on a green signal because the far-side exit lane is saturated with 9–13 queued vehicles; the signal then transitions through yellow to red while a pedestrian crosses the unblocked crosswalk.
+Real 4K dashcam footage captured at an urban intersection in Seattle (15:13:24 to 15:14:26), processed with YOLO11n detection, optical-flow stationarity estimation, signal-head color classification, and deterministic Rust blockage rules. The ego vehicle holds at the stop line for 32 seconds on a green signal because the far-side exit lane is saturated with 7–8 queued vehicles; the signal then transitions through yellow to red while a pedestrian crosses the unblocked crosswalk.
 
 | Green light, saturated exit lane (`STOP! WAIT HERE`) | Signal flips red (`INTERSECTION KEPT CLEAR`) |
 | :---: | :---: |
