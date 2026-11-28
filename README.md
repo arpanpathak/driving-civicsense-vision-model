@@ -24,7 +24,15 @@
 
 ## Real-World Dashcam Demonstration
 
-Real 4K dashcam footage captured at an urban intersection in Seattle (15:13:24 to 15:14:26), processed with YOLO11n detection, optical-flow stationarity estimation, signal-head color classification, and deterministic Rust blockage rules. The ego vehicle holds at the stop line for 32 seconds on a green signal because the far-side exit lane is saturated with 7–8 queued vehicles; the signal then transitions through yellow to red while a pedestrian crosses the unblocked crosswalk.
+Real 4K dashcam footage captured at an urban intersection in Seattle (15:13:24 to 15:14:26), processed with YOLO11n detection, optical-flow stationarity estimation, signal-head color classification, and deterministic Rust blockage rules. The ego vehicle holds at the stop line for 32 seconds on a green signal because the far-side exit lane is saturated with 7–8 queued vehicles; the signal then transitions through yellow (`LIGHT CHANGING`) to red (`INTERSECTION KEPT CLEAR`) while a pedestrian crosses the unblocked crosswalk.
+
+<p align="center">
+  <a href="demo/civicsense_realworld_seattle_demo.mp4">
+    <img src="demo/civicsense_realworld_seattle_demo.webp" alt="CivicSense real-world Seattle dashcam demonstration — green hold, yellow transition, red clear with pedestrian crossing" width="100%"/>
+  </a>
+  <br/>
+  <sub><strong>Live Seattle dashcam preview (2.8× accelerated full 62 s sequence)</strong> — click video to open the full 1080p 30 fps H.264 recording</sub>
+</p>
 
 <table width="100%">
   <thead>
