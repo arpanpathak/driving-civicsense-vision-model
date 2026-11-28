@@ -1,167 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 412" width="1140" height="412">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#111827"/>
-      <stop offset="1" stop-color="#0b1220"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
-    </marker>
-    <marker id="arrowPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
-    </marker>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
     </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect width="1500" height="820" fill="url(#bg)"/>
-
-  <!-- title -->
-  <text x="750" y="50" fill="#f9fafb" font-size="30" font-weight="bold" text-anchor="middle">CivicSense Runtime Pipeline</text>
-  <text x="750" y="80" fill="#9ca3af" font-size="17" text-anchor="middle">frame -&gt; detect -&gt; track -&gt; reason -&gt; alert, every stage on-device</text>
-
-  <!-- ============ 1 - PERCEPTION ============ -->
-  <text x="60" y="106" fill="#3b82f6" font-size="15" font-weight="bold">1 - PERCEPTION</text>
-
-  <g filter="url(#glow)">
-    <rect x="120" y="118" width="250" height="86" rx="12" fill="#0f1a2e" stroke="#3b82f6" stroke-width="2.5"/>
-  </g>
-  <text x="245" y="154" fill="#60a5fa" font-size="15" font-weight="bold" text-anchor="middle">Camera Frame</text>
-  <text x="245" y="176" fill="#9ca3af" font-size="12.5" text-anchor="middle">1280x720 - 30 fps</text>
-
-  <g filter="url(#glow)">
-    <rect x="470" y="118" width="280" height="86" rx="12" fill="#0f1a2e" stroke="#3b82f6" stroke-width="2.5"/>
-  </g>
-  <text x="610" y="154" fill="#60a5fa" font-size="15" font-weight="bold" text-anchor="middle">YOLOv8n ONNX (INT8)</text>
-  <text x="610" y="176" fill="#9ca3af" font-size="12.5" text-anchor="middle">640x640 letterbox - ort runtime</text>
-
-  <g filter="url(#glow)">
-    <rect x="850" y="118" width="190" height="86" rx="12" fill="#0f1a2e" stroke="#3b82f6" stroke-width="2.5"/>
-  </g>
-  <text x="945" y="154" fill="#60a5fa" font-size="15" font-weight="bold" text-anchor="middle">NMS</text>
-  <text x="945" y="176" fill="#9ca3af" font-size="12.5" text-anchor="middle">IoU 0.45 - conf 0.5</text>
-
-  <g filter="url(#glow)">
-    <rect x="1140" y="118" width="280" height="86" rx="12" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="1280" y="154" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">Detections</text>
-  <text x="1280" y="176" fill="#9ca3af" font-size="12.5" text-anchor="middle">7 classes - bbox + score</text>
-
-  <line x1="378" y1="161" x2="460" y2="161" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="758" y1="161" x2="840" y2="161" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="1048" y1="161" x2="1130" y2="161" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-
-  <!-- ============ 2 - TRACKING ============ -->
-  <text x="60" y="284" fill="#0d9488" font-size="15" font-weight="bold">2 - TRACKING</text>
-
-  <g filter="url(#glow)">
-    <rect x="200" y="296" width="300" height="86" rx="12" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="350" y="332" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">Deep SORT Tracker</text>
-  <text x="350" y="354" fill="#9ca3af" font-size="12.5" text-anchor="middle">appearance + motion association</text>
-
-  <g filter="url(#glow)">
-    <rect x="580" y="296" width="300" height="86" rx="12" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="730" y="332" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">Kalman Filter</text>
-  <text x="730" y="354" fill="#9ca3af" font-size="12.5" text-anchor="middle">velocity + position smoothing</text>
-
-  <g filter="url(#glow)">
-    <rect x="960" y="296" width="300" height="86" rx="12" fill="#0c1f18" stroke="#10b981" stroke-width="2.5"/>
-  </g>
-  <text x="1110" y="332" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">Tracks</text>
-  <text x="1110" y="354" fill="#9ca3af" font-size="12.5" text-anchor="middle">stable ids - lane assignment</text>
-
-  <line x1="508" y1="339" x2="570" y2="339" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="888" y1="339" x2="950" y2="339" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-
-  <!-- detections -> deep sort -->
-  <line x1="1280" y1="208" x2="1280" y2="258" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
-  <line x1="1280" y1="258" x2="350" y2="258" stroke="#34d399" stroke-width="2" stroke-dasharray="6 6"/>
-  <line x1="350" y1="258" x2="350" y2="288" stroke="#34d399" stroke-width="3" marker-end="url(#arrowGreen)"/>
-  <text x="1100" y="250" fill="#34d399" font-size="12" text-anchor="middle">detections feed the tracker</text>
-
-  <!-- ============ 3 - REASONING ============ -->
-  <text x="60" y="464" fill="#a855f7" font-size="15" font-weight="bold">3 - REASONING</text>
-
-  <g filter="url(#glow)">
-    <rect x="120" y="476" width="400" height="120" rx="12" fill="#170f26" stroke="#a855f7" stroke-width="2.5"/>
-  </g>
-  <text x="320" y="510" fill="#c084fc" font-size="16" font-weight="bold" text-anchor="middle">Intersection Module</text>
-  <text x="320" y="534" fill="#d1d5db" font-size="12.5" text-anchor="middle">stop sign - occupancy grid</text>
-  <text x="320" y="554" fill="#9ca3af" font-size="12.5" text-anchor="middle">deceleration planning</text>
-  <text x="320" y="574" fill="#9ca3af" font-size="12.5" text-anchor="middle">time-to-red kinematics</text>
-
-  <g filter="url(#glow)">
-    <rect x="550" y="476" width="400" height="120" rx="12" fill="#170f26" stroke="#a855f7" stroke-width="2.5"/>
-  </g>
-  <text x="750" y="510" fill="#c084fc" font-size="16" font-weight="bold" text-anchor="middle">Lane Speed Module</text>
-  <text x="750" y="534" fill="#d1d5db" font-size="12.5" text-anchor="middle">lane assignment - relative velocity</text>
-  <text x="750" y="554" fill="#9ca3af" font-size="12.5" text-anchor="middle">hysteresis timer</text>
-  <text x="750" y="574" fill="#9ca3af" font-size="12.5" text-anchor="middle">courtesy speed differential</text>
-
-  <g filter="url(#glow)">
-    <rect x="980" y="476" width="400" height="120" rx="12" fill="#170f26" stroke="#a855f7" stroke-width="2.5"/>
-  </g>
-  <text x="1180" y="510" fill="#c084fc" font-size="16" font-weight="bold" text-anchor="middle">Turn Signal / Lane Change</text>
-  <text x="1180" y="534" fill="#d1d5db" font-size="12.5" text-anchor="middle">amber light detection</text>
-  <text x="1180" y="554" fill="#9ca3af" font-size="12.5" text-anchor="middle">lateral motion tracking</text>
-  <text x="1180" y="574" fill="#9ca3af" font-size="12.5" text-anchor="middle">multi-lane cut detection</text>
-
-  <!-- tracks -> modules -->
-  <line x1="1110" y1="386" x2="1110" y2="436" stroke="#c084fc" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="1110" y1="436" x2="320" y2="436" stroke="#c084fc" stroke-width="2" stroke-dasharray="6 6"/>
-  <line x1="320" y1="436" x2="320" y2="468" stroke="#c084fc" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="320" y1="436" x2="750" y2="436" stroke="#c084fc" stroke-width="2" stroke-dasharray="6 6"/>
-  <line x1="750" y1="436" x2="750" y2="468" stroke="#c084fc" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="750" y1="436" x2="1180" y2="436" stroke="#c084fc" stroke-width="2" stroke-dasharray="6 6"/>
-  <line x1="1180" y1="436" x2="1180" y2="468" stroke="#c084fc" stroke-width="3" marker-end="url(#arrow)"/>
-  <text x="700" y="428" fill="#c084fc" font-size="12" text-anchor="middle">tracks feed every module</text>
-
-  <!-- ============ 4 - ACTION ============ -->
-  <text x="60" y="628" fill="#f59e0b" font-size="15" font-weight="bold">4 - ACTION</text>
-
-  <g filter="url(#glow)">
-    <rect x="330" y="640" width="840" height="90" rx="14" fill="#1a1609" stroke="#f59e0b" stroke-width="3"/>
-  </g>
-  <text x="750" y="674" fill="#fbbf24" font-size="18" font-weight="bold" text-anchor="middle">Alert Priority Engine</text>
-  <text x="750" y="698" fill="#d1d5db" font-size="13" text-anchor="middle">fuses module verdicts into one prioritized alert</text>
-
-  <line x1="320" y1="600" x2="320" y2="632" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="750" y1="600" x2="750" y2="632" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="1180" y1="600" x2="1180" y2="632" stroke="#6b7280" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="320" y1="600" x2="1180" y2="600" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 6"/>
-
-  <!-- outputs -->
-  <g filter="url(#glow)">
-    <rect x="210" y="742" width="240" height="52" rx="26" fill="#0d1b33" stroke="#3b82f6" stroke-width="2"/>
-  </g>
-  <text x="330" y="773" fill="#60a5fa" font-size="14" font-weight="bold" text-anchor="middle">Voice</text>
-
-  <g filter="url(#glow)">
-    <rect x="490" y="742" width="240" height="52" rx="26" fill="#1a1609" stroke="#f59e0b" stroke-width="2"/>
-  </g>
-  <text x="610" y="773" fill="#fbbf24" font-size="14" font-weight="bold" text-anchor="middle">Haptic</text>
-
-  <g filter="url(#glow)">
-    <rect x="770" y="742" width="240" height="52" rx="26" fill="#240d18" stroke="#ec4899" stroke-width="2"/>
-  </g>
-  <text x="890" y="773" fill="#f472b6" font-size="14" font-weight="bold" text-anchor="middle">LED</text>
-
-  <g filter="url(#glow)">
-    <rect x="1050" y="742" width="240" height="52" rx="26" fill="#0c1f18" stroke="#10b981" stroke-width="2"/>
-  </g>
-  <text x="1170" y="773" fill="#34d399" font-size="14" font-weight="bold" text-anchor="middle">Beacon</text>
-
-  <line x1="330" y1="730" x2="330" y2="740" stroke="#f472b6" stroke-width="3" marker-end="url(#arrowPink)"/>
-  <line x1="610" y1="730" x2="610" y2="740" stroke="#f472b6" stroke-width="3" marker-end="url(#arrowPink)"/>
-  <line x1="890" y1="730" x2="890" y2="740" stroke="#f472b6" stroke-width="3" marker-end="url(#arrowPink)"/>
-  <line x1="1170" y1="730" x2="1170" y2="740" stroke="#f472b6" stroke-width="3" marker-end="url(#arrowPink)"/>
+  <rect x="1" y="1" width="1138" height="410" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">CivicSense On-Device Runtime Pipeline</text><text x="28" y="58" class="subtitle">Deterministic four-stage dataflow: camera capture -&gt; neural perception -&gt; multi-object tracking -&gt; kinematic safety arbitration</text><rect x="879" y="20" width="233" height="26" rx="13" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="995.5" y="37" text-anchor="middle" class="pill" fill="#0E7168">100% ON-DEVICE · ZERO CLOUD</text><line x1="28" y1="72" x2="1112" y2="72" stroke="#DCE0E7" stroke-width="1"/><rect x="24" y="86" width="1092" height="268" rx="14" fill="#F1F3F6" stroke="#DCE0E7" stroke-width="1.2" stroke-dasharray="6,4"/><text x="40" y="108" class="zone-lbl" fill="#525C6B">Vehicle Edge Boundary (NVIDIA Jetson Orin · 7–15 W)</text><g filter="url(#lift)"><rect x="40" y="118" width="232" height="152" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 52,118 L 260,118 Q 272,118 272,122 L 272,123 L 40,123 L 40,122 Q 40,118 52,118 Z" fill="#1A5FC4"/></g><rect x="52" y="132" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(55.5,135.5) scale(0.79)" fill="#1A5FC4"><path d="M12.6 18.06c-.36.28-.87.28-1.23 0l-6.15-4.78a.991.991 0 0 0-1.22 0 .997.997 0 0 0 0 1.57l6.76 5.26c.72.56 1.73.56 2.46 0l6.76-5.26c.51-.4.51-1.17 0-1.57l-.01-.01a.991.991 0 0 0-1.22 0l-6.15 4.79zm.63-3.02 6.76-5.26c.51-.4.51-1.18 0-1.58l-6.76-5.26c-.72-.56-1.73-.56-2.46 0L4.01 8.21c-.51.4-.51 1.18 0 1.58l6.76 5.26c.72.56 1.74.56 2.46-.01z"/></g><text x="86" y="149.5" class="card-title">1. Perception</text><text x="54" y="173" class="card-body">CSI / 4K Dashcam -&gt; 640×640</text><text x="54" y="190.5" class="card-body">YOLOv8n / YOLO11n INT8</text><text x="54" y="208.0" class="card-body">ONNX Runtime / TensorRT</text><text x="54" y="225.5" class="card-mono">7 classes · 8,400 anchors</text><rect x="168" y="242" width="92" height="19" rx="9.5" fill="#E8F0FE" stroke="#C2D7FA" stroke-width="0.8"/><text x="214.0" y="255" text-anchor="middle" class="tag" fill="#1A5FC4">~12 ms INT8</text><g filter="url(#lift)"><rect x="316" y="118" width="232" height="152" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 328,118 L 536,118 Q 548,118 548,122 L 548,123 L 316,123 L 316,122 Q 316,118 328,118 Z" fill="#6240C4"/></g><rect x="328" y="132" width="26" height="26" rx="7" fill="#EFE9FD"/><g transform="translate(331.5,135.5) scale(0.79)" fill="#6240C4"><path d="m6.14 11.86-2.78 2.79c-.19.2-.19.51 0 .71l2.78 2.79c.31.32.85.09.85-.35V16H13c.55 0 1-.45 1-1s-.45-1-1-1H6.99v-1.79c0-.45-.54-.67-.85-.35zm14.51-3.21-2.78-2.79c-.31-.32-.85-.09-.85.35V8H11c-.55 0-1 .45-1 1s.45 1 1 1h6.01v1.79c0 .45.54.67.85.35l2.78-2.79c.2-.19.2-.51.01-.7z"/></g><text x="362" y="149.5" class="card-title">2. Tracking</text><text x="330" y="173" class="card-body">Deep SORT appearance match</text><text x="330" y="190.5" class="card-body">Constant-velocity Kalman</text><text x="330" y="208.0" class="card-body">Longitudinal &amp; lateral speed</text><text x="330" y="225.5" class="card-mono">Stable IDs + lane map</text><rect x="437" y="242" width="99" height="19" rx="9.5" fill="#EFE9FD" stroke="#D8CBF8" stroke-width="0.8"/><text x="486.5" y="255" text-anchor="middle" class="tag" fill="#6240C4">O(n) / frame</text><g filter="url(#lift)"><rect x="592" y="118" width="236" height="152" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 604,118 L 816,118 Q 828,118 828,122 L 828,123 L 592,123 L 592,122 Q 592,118 604,118 Z" fill="#9A5600"/></g><rect x="604" y="132" width="26" height="26" rx="7" fill="#FFF2DC"/><g transform="translate(607.5,135.5) scale(0.79)" fill="#9A5600"><path d="m15.83 10.29-2.12-2.12a.996.996 0 1 1 1.41-1.41l1.41 1.41 3.54-3.54a.996.996 0 1 1 1.41 1.41l-4.24 4.24c-.39.4-1.02.4-1.41.01zM10 7H3c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1s-.45-1-1-1zm10.29 5.71a.996.996 0 0 0-1.41 0L17 14.59l-1.88-1.88a.996.996 0 1 0-1.41 1.41L15.59 16l-1.88 1.88a.996.996 0 1 0 1.41 1.41L17 17.41l1.88 1.88a.996.996 0 1 0 1.41-1.41L18.41 16l1.88-1.88a.996.996 0 0 0 0-1.41zM10 15H3c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1s-.45-1-1-1z"/></g><text x="638" y="149.5" class="card-title">3. Kinematic Engine</text><text x="606" y="173" class="card-body">Pure zero-dep Rust rules:</text><text x="606" y="190.5" class="card-mono">light -&gt; dilemma -&gt; lead</text><text x="606" y="208.0" class="card-mono">-&gt; cutin -&gt; stale</text><text x="606" y="225.5" class="card-body">Gazis (1960) + Mobileye RSS</text><rect x="730" y="242" width="86" height="19" rx="9.5" fill="#FFF2DC" stroke="#FDDDA3" stroke-width="0.8"/><text x="773.0" y="255" text-anchor="middle" class="tag" fill="#9A5600">5 THEOREMS</text><g filter="url(#lift)"><rect x="872" y="118" width="228" height="152" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 884,118 L 1088,118 Q 1100,118 1100,122 L 1100,123 L 872,123 L 872,122 Q 872,118 884,118 Z" fill="#1B7A3A"/></g><rect x="884" y="132" width="26" height="26" rx="7" fill="#E4F5E9"/><g transform="translate(887.5,135.5) scale(0.79)" fill="#1B7A3A"><path d="M18 16v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.68-1.5-1.51-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-1.3 1.29c-.63.63-.19 1.71.7 1.71h13.17c.89 0 1.34-1.08.71-1.71L18 16zm-6.01 6c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zM6.77 4.73c.42-.38.43-1.03.03-1.43a1 1 0 0 0-1.39-.02 10.424 10.424 0 0 0-3.27 6.06c-.09.61.38 1.16 1 1.16.48 0 .9-.35.98-.83a8.44 8.44 0 0 1 2.65-4.94zM18.6 3.28c-.4-.37-1.02-.36-1.4.02-.4.4-.38 1.04.03 1.42 1.38 1.27 2.35 3 2.65 4.94.07.48.49.83.98.83.61 0 1.09-.55.99-1.16-.38-2.37-1.55-4.48-3.25-6.05z"/></g><text x="918" y="149.5" class="card-title">4. Alert Arbiter</text><text x="886" y="173" class="card-body">Severity-ordered verdict:</text><text x="886" y="190.5" class="card-mono">Safe | Caution | Warn | Crit</text><text x="886" y="208.0" class="card-body">Voice HUD &amp; local overlay</text><text x="886" y="225.5" class="card-mono">gRPC :50051 -&gt; KMP App</text><rect x="1009" y="242" width="79" height="19" rx="9.5" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="0.8"/><text x="1048.5" y="255" text-anchor="middle" class="tag" fill="#1B7A3A">REAL-TIME</text><line x1="272" y1="194" x2="314" y2="194" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="293.0" y="186.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">NMS</text><line x1="548" y1="194" x2="590" y2="194" stroke="#6240C4" stroke-width="1.8" marker-end="url(#arr-purple)"/><text x="569.0" y="186.0" text-anchor="middle" class="edge-lbl" fill="#6240C4">Tracks</text><line x1="828" y1="194" x2="870" y2="194" stroke="#9A5600" stroke-width="1.8" marker-end="url(#arr-amber)"/><text x="849.0" y="186.0" text-anchor="middle" class="edge-lbl" fill="#9A5600">Verdict</text><rect x="40" y="294" width="330" height="38" rx="19.0" fill="#E8F0FE" stroke="#C2D7FA" stroke-width="1"/><text x="205.0" y="317.0" text-anchor="middle" class="pill-sm" fill="#1A5FC4">Optical Flow Ego Stationarity + Signal ROI</text><rect x="390" y="294" width="370" height="38" rx="19.0" fill="#FFF2DC" stroke="#FDDDA3" stroke-width="1"/><text x="575.0" y="317.0" text-anchor="middle" class="pill-sm" fill="#9A5600">50 Tests · 10k Monte Carlo · 15,840 States</text><rect x="780" y="294" width="320" height="38" rx="19.0" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="1"/><text x="940.0" y="317.0" text-anchor="middle" class="pill-sm" fill="#1B7A3A">Same Input -&gt; Same Verdict (ISO 26262)</text><rect x="28" y="370" width="1084" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="570.0" y="388" text-anchor="middle" class="footer" fill="#0E7168">No raw video leaves the vehicle · Optional V2X beacons emit anonymous GPS coordinates and hazard class only</text>
 </svg>

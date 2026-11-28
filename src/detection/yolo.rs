@@ -202,6 +202,15 @@ struct AnchorGrid {
     num_predictions: usize,
 }
 
+/// Geometry needed to map letterboxed model coordinates back into the source frame.
+struct FrameGeometry {
+    orig_w: u32,
+    orig_h: u32,
+    scale: f32,
+    pad_x: f32,
+    pad_y: f32,
+}
+
 impl AnchorGrid {
     fn new(input_size: u32) -> Self {
         let num_predictions: usize = [8u32, 16, 32]
@@ -228,12 +237,15 @@ impl AnchorGrid {
         output: &[f32],
         num_classes: usize,
         conf_threshold: f32,
-        orig_w: u32,
-        orig_h: u32,
-        scale: f32,
-        pad_x: f32,
-        pad_y: f32,
+        geom: FrameGeometry,
     ) -> Vec<BBox> {
+        let FrameGeometry {
+            orig_w,
+            orig_h,
+            scale,
+            pad_x,
+            pad_y,
+        } = geom;
         let stride = self.num_predictions;
 
         (0..self.num_predictions)
@@ -245,9 +257,7 @@ impl AnchorGrid {
 
                 let (best_class, best_conf) = (0..num_classes)
                     .map(|c| (c as u32, output[(4 + c) * stride + i]))
-                    .max_by(|(_, a), (_, b)| {
-                        a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal)
-                    })
+                    .max_by(|(_, a), (_, b)| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal))
                     .unwrap_or((0, 0.0));
 
                 (best_conf >= conf_threshold).then_some((
@@ -395,11 +405,13 @@ impl YoloDetector {
                     output_data,
                     num_classes,
                     self.config.conf_threshold,
-                    width,
-                    height,
-                    scale,
-                    pad_x,
-                    pad_y,
+                    FrameGeometry {
+                        orig_w: width,
+                        orig_h: height,
+                        scale,
+                        pad_x,
+                        pad_y,
+                    },
                 );
 
                 let kept = non_max_suppression(candidates, self.config.iou_threshold);
@@ -499,11 +511,13 @@ mod tests {
             &output,
             num_classes,
             0.5, // conf threshold
-            640,
-            640,
-            1.0, // scale
-            0.0, // pad_x
-            0.0, // pad_y
+            FrameGeometry {
+                orig_w: 640,
+                orig_h: 640,
+                scale: 1.0,
+                pad_x: 0.0,
+                pad_y: 0.0,
+            },
         );
 
         assert_eq!(boxes.len(), 1, "exactly one box should pass the threshold");

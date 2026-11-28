@@ -146,35 +146,81 @@ fn map_coco_class(id: u32) -> Option<u32> {
 //  Minimal 5x7 bitmap text renderer (no graphics dependency)
 // ─────────────────────────────────────────────────────────────────────────────
 
-fn set_pixel(frame: &mut [u8], x: u32, y: u32, w: u32, h: u32, color: (u8, u8, u8)) {
-    if x >= w || y >= h {
-        return;
-    }
-    let idx = ((y * w + x) * 3) as usize;
-    if idx + 2 < frame.len() {
-        frame[idx] = color.0;
-        frame[idx + 1] = color.1;
-        frame[idx + 2] = color.2;
-    }
+struct Canvas<'a> {
+    buf: &'a mut [u8],
+    w: u32,
+    h: u32,
 }
 
-fn fill_rect(frame: &mut [u8], w: u32, h: u32, x: u32, y: u32, rw: u32, rh: u32, color: (u8, u8, u8)) {
-    for yy in y..y.saturating_add(rh) {
-        for xx in x..x.saturating_add(rw) {
-            set_pixel(frame, xx, yy, w, h, color);
+impl Canvas<'_> {
+    fn set_pixel(&mut self, x: u32, y: u32, color: (u8, u8, u8)) {
+        if x >= self.w || y >= self.h {
+            return;
+        }
+        let idx = ((y * self.w + x) * 3) as usize;
+        if idx + 2 < self.buf.len() {
+            self.buf[idx] = color.0;
+            self.buf[idx + 1] = color.1;
+            self.buf[idx + 2] = color.2;
         }
     }
-}
 
-fn draw_rect(frame: &mut [u8], w: u32, h: u32, x1: u32, y1: u32, x2: u32, y2: u32, color: (u8, u8, u8), thickness: u32) {
-    for t in 0..thickness {
-        for x in x1..=x2 {
-            set_pixel(frame, x, y1 + t, w, h, color);
-            set_pixel(frame, x, y2.saturating_sub(t), w, h, color);
+    fn fill_rect(&mut self, x: u32, y: u32, rw: u32, rh: u32, color: (u8, u8, u8)) {
+        for yy in y..y.saturating_add(rh) {
+            for xx in x..x.saturating_add(rw) {
+                self.set_pixel(xx, yy, color);
+            }
         }
-        for y in y1..=y2 {
-            set_pixel(frame, x1 + t, y, w, h, color);
-            set_pixel(frame, x2.saturating_sub(t), y, w, h, color);
+    }
+
+    fn draw_rect(
+        &mut self,
+        x1: u32,
+        y1: u32,
+        x2: u32,
+        y2: u32,
+        color: (u8, u8, u8),
+        thickness: u32,
+    ) {
+        for t in 0..thickness {
+            for x in x1..=x2 {
+                self.set_pixel(x, y1 + t, color);
+                self.set_pixel(x, y2.saturating_sub(t), color);
+            }
+            for y in y1..=y2 {
+                self.set_pixel(x1 + t, y, color);
+                self.set_pixel(x2.saturating_sub(t), y, color);
+            }
+        }
+    }
+
+    /// Renders `text` at `(x, y)` with a dark background box for legibility.
+    fn draw_text(&mut self, x: u32, y: u32, text: &str, color: (u8, u8, u8), scale: u32) {
+        let text_w = text.chars().count() as u32 * 6 * scale;
+        self.fill_rect(
+            x.saturating_sub(1),
+            y.saturating_sub(1),
+            text_w + 2,
+            9 * scale,
+            (0, 0, 0),
+        );
+        let mut cx = x;
+        for ch in text.chars() {
+            let g = glyph(ch);
+            for (row, bits) in g.iter().enumerate() {
+                for col in 0..5 {
+                    if (bits >> (4 - col)) & 1 == 1 {
+                        self.fill_rect(
+                            cx + col * scale,
+                            y + row as u32 * scale,
+                            scale,
+                            scale,
+                            color,
+                        );
+                    }
+                }
+            }
+            cx += 6 * scale;
         }
     }
 }
@@ -182,84 +228,139 @@ fn draw_rect(frame: &mut [u8], w: u32, h: u32, x1: u32, y1: u32, x2: u32, y2: u3
 /// 5x7 glyph table. Bit 4 is the leftmost pixel of each row.
 fn glyph(c: char) -> [u8; 7] {
     match c {
-        'A' => [0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-        'B' => [0b11110, 0b10001, 0b10001, 0b11110, 0b10001, 0b10001, 0b11110],
-        'C' => [0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110],
-        'D' => [0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110],
-        'E' => [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111],
-        'F' => [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b10000],
-        'G' => [0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01111],
-        'H' => [0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001],
-        'I' => [0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110],
-        'J' => [0b00111, 0b00010, 0b00010, 0b00010, 0b00010, 0b10010, 0b01100],
-        'K' => [0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001],
-        'L' => [0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b11111],
-        'M' => [0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001],
-        'N' => [0b10001, 0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001],
-        'O' => [0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
-        'P' => [0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000],
-        'Q' => [0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101],
-        'R' => [0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001],
-        'S' => [0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110],
-        'T' => [0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100],
-        'U' => [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
-        'V' => [0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01010, 0b00100],
-        'W' => [0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b11011, 0b10001],
-        'X' => [0b10001, 0b10001, 0b01010, 0b00100, 0b01010, 0b10001, 0b10001],
-        'Y' => [0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100],
-        'Z' => [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b10000, 0b11111],
-        '0' => [0b01110, 0b10001, 0b10011, 0b10101, 0b11001, 0b10001, 0b01110],
-        '1' => [0b00100, 0b01100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110],
-        '2' => [0b01110, 0b10001, 0b00001, 0b00010, 0b00100, 0b01000, 0b11111],
-        '3' => [0b11110, 0b00001, 0b00001, 0b01110, 0b00001, 0b00001, 0b11110],
-        '4' => [0b00010, 0b00110, 0b01010, 0b10010, 0b11111, 0b00010, 0b00010],
-        '5' => [0b11111, 0b10000, 0b11110, 0b00001, 0b00001, 0b10001, 0b01110],
-        '6' => [0b00110, 0b01000, 0b10000, 0b11110, 0b10001, 0b10001, 0b01110],
-        '7' => [0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b01000, 0b01000],
-        '8' => [0b01110, 0b10001, 0b10001, 0b01110, 0b10001, 0b10001, 0b01110],
-        '9' => [0b01110, 0b10001, 0b10001, 0b01111, 0b00001, 0b00010, 0b01100],
+        'A' => [
+            0b01110, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001,
+        ],
+        'B' => [
+            0b11110, 0b10001, 0b10001, 0b11110, 0b10001, 0b10001, 0b11110,
+        ],
+        'C' => [
+            0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110,
+        ],
+        'D' => [
+            0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110,
+        ],
+        'E' => [
+            0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111,
+        ],
+        'F' => [
+            0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b10000,
+        ],
+        'G' => [
+            0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01111,
+        ],
+        'H' => [
+            0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001,
+        ],
+        'I' => [
+            0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110,
+        ],
+        'J' => [
+            0b00111, 0b00010, 0b00010, 0b00010, 0b00010, 0b10010, 0b01100,
+        ],
+        'K' => [
+            0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001,
+        ],
+        'L' => [
+            0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b11111,
+        ],
+        'M' => [
+            0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001,
+        ],
+        'N' => [
+            0b10001, 0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001,
+        ],
+        'O' => [
+            0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110,
+        ],
+        'P' => [
+            0b11110, 0b10001, 0b10001, 0b11110, 0b10000, 0b10000, 0b10000,
+        ],
+        'Q' => [
+            0b01110, 0b10001, 0b10001, 0b10001, 0b10101, 0b10010, 0b01101,
+        ],
+        'R' => [
+            0b11110, 0b10001, 0b10001, 0b11110, 0b10100, 0b10010, 0b10001,
+        ],
+        'S' => [
+            0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110,
+        ],
+        'T' => [
+            0b11111, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100,
+        ],
+        'U' => [
+            0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110,
+        ],
+        'V' => [
+            0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b01010, 0b00100,
+        ],
+        'W' => [
+            0b10001, 0b10001, 0b10001, 0b10101, 0b10101, 0b11011, 0b10001,
+        ],
+        'X' => [
+            0b10001, 0b10001, 0b01010, 0b00100, 0b01010, 0b10001, 0b10001,
+        ],
+        'Y' => [
+            0b10001, 0b10001, 0b01010, 0b00100, 0b00100, 0b00100, 0b00100,
+        ],
+        'Z' => [
+            0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b10000, 0b11111,
+        ],
+        '0' => [
+            0b01110, 0b10001, 0b10011, 0b10101, 0b11001, 0b10001, 0b01110,
+        ],
+        '1' => [
+            0b00100, 0b01100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110,
+        ],
+        '2' => [
+            0b01110, 0b10001, 0b00001, 0b00010, 0b00100, 0b01000, 0b11111,
+        ],
+        '3' => [
+            0b11110, 0b00001, 0b00001, 0b01110, 0b00001, 0b00001, 0b11110,
+        ],
+        '4' => [
+            0b00010, 0b00110, 0b01010, 0b10010, 0b11111, 0b00010, 0b00010,
+        ],
+        '5' => [
+            0b11111, 0b10000, 0b11110, 0b00001, 0b00001, 0b10001, 0b01110,
+        ],
+        '6' => [
+            0b00110, 0b01000, 0b10000, 0b11110, 0b10001, 0b10001, 0b01110,
+        ],
+        '7' => [
+            0b11111, 0b00001, 0b00010, 0b00100, 0b01000, 0b01000, 0b01000,
+        ],
+        '8' => [
+            0b01110, 0b10001, 0b10001, 0b01110, 0b10001, 0b10001, 0b01110,
+        ],
+        '9' => [
+            0b01110, 0b10001, 0b10001, 0b01111, 0b00001, 0b00010, 0b01100,
+        ],
         ' ' => [0; 7],
         '.' => [0, 0, 0, 0, 0, 0b00110, 0b00110],
         ',' => [0, 0, 0, 0, 0b00110, 0b00100, 0b01000],
         ':' => [0, 0b01100, 0b01100, 0, 0b01100, 0b01100, 0],
         '-' => [0, 0, 0, 0b11111, 0, 0, 0],
         '_' => [0, 0, 0, 0, 0, 0, 0b11111],
-        '%' => [0b11001, 0b11001, 0b00010, 0b00100, 0b01000, 0b10011, 0b10011],
+        '%' => [
+            0b11001, 0b11001, 0b00010, 0b00100, 0b01000, 0b10011, 0b10011,
+        ],
         '!' => [0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0, 0b00100],
-        '/' => [0b00001, 0b00010, 0b00010, 0b00100, 0b01000, 0b01000, 0b10000],
-        '(' => [0b00010, 0b00100, 0b01000, 0b01000, 0b01000, 0b00100, 0b00010],
-        ')' => [0b01000, 0b00100, 0b00010, 0b00010, 0b00010, 0b00100, 0b01000],
+        '/' => [
+            0b00001, 0b00010, 0b00010, 0b00100, 0b01000, 0b01000, 0b10000,
+        ],
+        '(' => [
+            0b00010, 0b00100, 0b01000, 0b01000, 0b01000, 0b00100, 0b00010,
+        ],
+        ')' => [
+            0b01000, 0b00100, 0b00010, 0b00010, 0b00010, 0b00100, 0b01000,
+        ],
         '+' => [0, 0b00100, 0b00100, 0b11111, 0b00100, 0b00100, 0],
-        '|' => [0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100],
+        '|' => [
+            0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100,
+        ],
         '?' => [0b01110, 0b10001, 0b00001, 0b00010, 0b00100, 0, 0b00100],
         _ => [0; 7],
-    }
-}
-
-/// Renders `text` at `(x, y)` with a dark background box for legibility.
-fn draw_text(
-    frame: &mut [u8],
-    w: u32,
-    h: u32,
-    x: u32,
-    y: u32,
-    text: &str,
-    color: (u8, u8, u8),
-    scale: u32,
-) {
-    let text_w = text.chars().count() as u32 * 6 * scale;
-    fill_rect(frame, w, h, x.saturating_sub(1), y.saturating_sub(1), text_w + 2, 9 * scale, (0, 0, 0));
-    let mut cx = x;
-    for ch in text.chars() {
-        let g = glyph(ch);
-        for (row, bits) in g.iter().enumerate() {
-            for col in 0..5 {
-                if (bits >> (4 - col)) & 1 == 1 {
-                    fill_rect(frame, w, h, cx + col * scale, y + row as u32 * scale, scale, scale, color);
-                }
-            }
-        }
-        cx += 6 * scale;
     }
 }
 
@@ -318,7 +419,9 @@ fn parse_args() -> Result<Args, String> {
     while let Some(arg) = it.next() {
         if arg.starts_with("--") {
             let key = arg.trim_start_matches('-').to_string();
-            let val = it.next().ok_or_else(|| format!("missing value for {arg}"))?;
+            let val = it
+                .next()
+                .ok_or_else(|| format!("missing value for {arg}"))?;
             flags.insert(key, val);
         } else {
             positional.push(arg);
@@ -328,14 +431,21 @@ fn parse_args() -> Result<Args, String> {
         return Err("usage: demo <input-frames-dir> <output-dir> [--ego-speed MPH] [--fps N] [--model PATH] [--conf N] [--occ PCT] [--blocked-speed MPH]".into());
     }
     let num = |k: &str, d: f32| -> Result<f32, String> {
-        flags.get(k).map(|v| v.parse().map_err(|_| format!("bad {k}: {v}"))).transpose().map(|v| v.unwrap_or(d))
+        flags
+            .get(k)
+            .map(|v| v.parse().map_err(|_| format!("bad {k}: {v}")))
+            .transpose()
+            .map(|v| v.unwrap_or(d))
     };
     Ok(Args {
         input: positional[0].clone(),
         output: PathBuf::from(&positional[1]),
         ego_speed: num("ego-speed", 25.0)?,
         fps: num("fps", 15.0)?,
-        model: flags.get("model").cloned().unwrap_or_else(|| "weights/yolov8n.onnx".into()),
+        model: flags
+            .get("model")
+            .cloned()
+            .unwrap_or_else(|| "weights/yolov8n.onnx".into()),
         conf: num("conf", 0.4)?,
         occ_threshold: num("occ", 30.0)?,
         blocked_speed: num("blocked-speed", 15.0)?,
@@ -376,16 +486,30 @@ fn run_demo(args: &Args) -> Result<(), String> {
     if !detector.is_model_available() {
         return Err(format!("model not found at '{}'", cfg.model.path));
     }
-    log::info!("CivicSense demo: model = {}, ego speed = {:.0} mph", cfg.model.path, args.ego_speed);
+    log::info!(
+        "CivicSense demo: model = {}, ego speed = {:.0} mph",
+        cfg.model.path,
+        args.ego_speed
+    );
 
     // 2. Frame source (directory of extracted frames).
     let (mut frame_iter, frame_w, frame_h) = video::open_source(&args.input, 1280, 720)?;
-    log::info!("Input: {} frames at {:.0} fps, {}x{}", args.input, args.fps, frame_w, frame_h);
+    log::info!(
+        "Input: {} frames at {:.0} fps, {}x{}",
+        args.input,
+        args.fps,
+        frame_w,
+        frame_h
+    );
 
     std::fs::create_dir_all(&args.output).map_err(|e| format!("output dir: {e}"))?;
 
     // 3. Pipeline modules.
-    let mut tracker = MultiObjectTracker::new(cfg.tracking.max_age, cfg.tracking.n_init, cfg.tracking.max_cosine_distance);
+    let mut tracker = MultiObjectTracker::new(
+        cfg.tracking.max_age,
+        cfg.tracking.n_init,
+        cfg.tracking.max_cosine_distance,
+    );
     let mut intersection = IntersectionAnalyzer::new(&cfg, frame_w, frame_h);
     let mut lane_speed = LaneSpeedAnalyzer::new(&cfg);
 
@@ -414,7 +538,14 @@ fn run_demo(args: &Args) -> Result<(), String> {
         // Detect on the real COCO model.
         let detections = detector.detect(&buf, frame_w, frame_h)?;
         for d in &detections {
-            *class_counts.entry(COCO_CLASSES.get(d.class_id as usize).unwrap_or(&"?").to_string()).or_insert(0) += 1;
+            *class_counts
+                .entry(
+                    COCO_CLASSES
+                        .get(d.class_id as usize)
+                        .unwrap_or(&"?")
+                        .to_string(),
+                )
+                .or_insert(0) += 1;
         }
 
         // Map onto the CivicSense vocabulary for tracking + alerts.
@@ -436,30 +567,52 @@ fn run_demo(args: &Args) -> Result<(), String> {
 
         // Stop-sign confirmation: only report a stop sign once it persists
         // for >= 3 consecutive frames (a 1-2 frame flicker is not a sign).
-        let sign_present = mapped.iter().any(|d| d.class_id == 0 && d.confidence >= 0.5);
-        stop_sign_streak = if sign_present { stop_sign_streak + 1 } else { 0 };
+        let sign_present = mapped
+            .iter()
+            .any(|d| d.class_id == 0 && d.confidence >= 0.5);
+        stop_sign_streak = if sign_present {
+            stop_sign_streak + 1
+        } else {
+            0
+        };
 
         let i_alerts = intersection.analyze(&mapped, args.ego_speed, dt);
         let l_alerts = lane_speed.analyze(&tracks, args.ego_speed, dt);
 
         // 4. Draw everything.
         let mut viz = buf.to_vec();
-        for d in &detections {
-            let (x1, y1) = (d.x1 as u32, d.y1 as u32);
-            let (x2, y2) = (d.x2 as u32, d.y2 as u32);
-            let color = coco_color(d.class_id);
-            draw_rect(&mut viz, frame_w, frame_h, x1, y1, x2, y2, color, 2);
-            let label = format!(
-                "{} {:.2}",
-                COCO_CLASSES.get(d.class_id as usize).unwrap_or(&"?").to_uppercase(),
-                d.confidence
-            );
-            let label_y = y1.saturating_sub(10);
-            draw_text(&mut viz, frame_w, frame_h, x1 + 2, label_y, &label, color, 1);
-        }
-        for tr in tracks.iter().filter(|t| t.is_confirmed) {
-            let (tx1, ty1, _, _) = tr.bbox;
-            draw_text(&mut viz, frame_w, frame_h, tx1 as u32, ty1 as u32, &format!("ID {}", tr.track_id), (255, 165, 0), 1);
+        {
+            let mut canvas = Canvas {
+                buf: &mut viz,
+                w: frame_w,
+                h: frame_h,
+            };
+            for d in &detections {
+                let (x1, y1) = (d.x1 as u32, d.y1 as u32);
+                let (x2, y2) = (d.x2 as u32, d.y2 as u32);
+                let color = coco_color(d.class_id);
+                canvas.draw_rect(x1, y1, x2, y2, color, 2);
+                let label = format!(
+                    "{} {:.2}",
+                    COCO_CLASSES
+                        .get(d.class_id as usize)
+                        .unwrap_or(&"?")
+                        .to_uppercase(),
+                    d.confidence
+                );
+                let label_y = y1.saturating_sub(10);
+                canvas.draw_text(x1 + 2, label_y, &label, color, 1);
+            }
+            for tr in tracks.iter().filter(|t| t.is_confirmed) {
+                let (tx1, ty1, _, _) = tr.bbox;
+                canvas.draw_text(
+                    tx1 as u32,
+                    ty1 as u32,
+                    &format!("ID {}", tr.track_id),
+                    (255, 165, 0),
+                    1,
+                );
+            }
         }
 
         // 5. Alert assembly. Camera-only footage cannot provide ego speed,
@@ -477,11 +630,16 @@ fn run_demo(args: &Args) -> Result<(), String> {
             if let Some(sign) = mapped
                 .iter()
                 .filter(|d| d.class_id == 0 && d.confidence >= 0.5)
-                .max_by(|a, b| a.confidence.partial_cmp(&b.confidence).unwrap_or(std::cmp::Ordering::Equal))
+                .max_by(|a, b| {
+                    a.confidence
+                        .partial_cmp(&b.confidence)
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                })
             {
                 let pw = (sign.x2 - sign.x1).abs();
                 if pw >= 1.0 {
-                    let dist = geometry::estimate_distance(pw, 0.75, cfg.camera.focal_length).clamp(1.0, 200.0);
+                    let dist = geometry::estimate_distance(pw, 0.75, cfg.camera.focal_length)
+                        .clamp(1.0, 200.0);
                     alerts_now.push(format!("STOP SIGN AHEAD  dist={dist:.0}FT"));
                 }
             }
@@ -497,11 +655,7 @@ fn run_demo(args: &Args) -> Result<(), String> {
             let (bx1, by1, bx2, by2) = tr.bbox;
             let cx = (bx1 + bx2) / 2.0;
             let cy = (by1 + by2) / 2.0;
-            if cx >= fw * 0.25
-                && cx <= fw * 0.75
-                && cy >= fh * 0.25
-                && (bx2 - bx1).abs() > 300.0
-            {
+            if cx >= fw * 0.25 && cx <= fw * 0.75 && cy >= fh * 0.25 && (bx2 - bx1).abs() > 300.0 {
                 if let Some(&(pcx, _)) = prev_centroids.get(&tr.track_id) {
                     let vx = (cx - pcx) / dt; // px/s
                     if vx.abs() > CROSSING_VX_ENTER {
@@ -524,7 +678,11 @@ fn run_demo(args: &Args) -> Result<(), String> {
                 IntersectionAlert::BlockedIntersection { occupancy_pct, .. } => {
                     alerts_now.push(format!("FORWARD CONGESTION  occ={occupancy_pct:.0}%"));
                 }
-                IntersectionAlert::IntersectionFilling { occupancy_pct, rise_rate_pct_s, .. } => {
+                IntersectionAlert::IntersectionFilling {
+                    occupancy_pct,
+                    rise_rate_pct_s,
+                    ..
+                } => {
                     alerts_now.push(format!("CONGESTION FILLING  occ={occupancy_pct:.0}%  rising={rise_rate_pct_s:.0}%/S"));
                 }
             }
@@ -548,7 +706,12 @@ fn run_demo(args: &Args) -> Result<(), String> {
             };
             visualization::draw_alert_text(&mut viz, frame_w, frame_h, banner);
             let msg = alerts_now.join(" | ");
-            draw_text(&mut viz, frame_w, frame_h, 4, 6, &msg, (255, 255, 255), 1);
+            Canvas {
+                buf: &mut viz,
+                w: frame_w,
+                h: frame_h,
+            }
+            .draw_text(4, 6, &msg, (255, 255, 255), 1);
             for m in &alerts_now {
                 *alert_counts.entry(m.clone()).or_insert(0) += 1;
                 push_srt(&mut srt, &mut srt_entries, t, m);
@@ -564,9 +727,16 @@ fn run_demo(args: &Args) -> Result<(), String> {
             args.ego_speed,
             detections.len()
         );
-        draw_text(&mut viz, frame_w, frame_h, 4, frame_h - 12, &status, (0, 255, 0), 1);
+        Canvas {
+            buf: &mut viz,
+            w: frame_w,
+            h: frame_h,
+        }
+        .draw_text(4, frame_h - 12, &status, (0, 255, 0), 1);
 
-        let out_path = args.output.join(format!("frame_{:06}.jpg", frame_count + 1));
+        let out_path = args
+            .output
+            .join(format!("frame_{:06}.jpg", frame_count + 1));
         video::save_frame(&viz, frame_w, frame_h, &out_path)?;
         frame_count += 1;
 
@@ -585,7 +755,10 @@ fn run_demo(args: &Args) -> Result<(), String> {
 }
 
 fn alert_text_lane(a: &LaneSpeedAlert) -> String {
-    format!("MERGE RIGHT REMINDER  right+{:.0}MPH  {:.1}S", a.speed_diff_mph, a.duration_secs)
+    format!(
+        "MERGE RIGHT REMINDER  right+{:.0}MPH  {:.1}S",
+        a.speed_diff_mph, a.duration_secs
+    )
 }
 
 /// Append a complete SRT entry showing the alert for 0.8 s.

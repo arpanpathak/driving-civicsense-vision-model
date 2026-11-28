@@ -427,12 +427,7 @@ impl Pipeline {
             } else {
                 "INTERSECTION FILLING"
             };
-            visualization::draw_alert_text(
-                &mut viz,
-                self.frame_width,
-                self.frame_height,
-                banner,
-            );
+            visualization::draw_alert_text(&mut viz, self.frame_width, self.frame_height, banner);
         }
         if !lane_alerts.is_empty() {
             visualization::draw_alert_text(
