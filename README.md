@@ -24,14 +24,14 @@
 
 ## Real-World Dashcam Demonstration
 
-Real 4K dashcam footage captured at an urban intersection in Seattle (15:13:24 to 15:14:26), processed with YOLO11n detection, optical-flow stationarity estimation, signal-head color classification, and deterministic Rust blockage rules. The ego vehicle holds at the stop line for 32 seconds on a green signal because the far-side exit lane is saturated with 7–8 queued vehicles; the signal then transitions through yellow (`LIGHT CHANGING`) to red (`INTERSECTION KEPT CLEAR`) while a pedestrian crosses the unblocked crosswalk.
+Real 4K dashcam footage captured at an urban intersection, processed with YOLO11n detection, optical-flow stationarity estimation, signal-head color classification, and deterministic Rust blockage rules. The ego vehicle holds at the stop line for 32 seconds on a green signal because the far-side exit lane is saturated with 7–8 queued vehicles; the signal then transitions through yellow (`LIGHT CHANGING`) to red (`INTERSECTION KEPT CLEAR`) while a pedestrian crosses the unblocked crosswalk.
 
 <p align="center">
-  <a href="demo/civicsense_realworld_seattle_demo.mp4">
-    <img src="demo/civicsense_realworld_seattle_demo.webp" alt="CivicSense real-world Seattle dashcam demonstration — green hold, yellow transition, red clear with pedestrian crossing" width="100%"/>
+  <a href="demo/civicsense_realworld_demo.mp4">
+    <img src="demo/civicsense_realworld_demo.webp" alt="CivicSense real-world urban intersection dashcam demonstration — green hold, yellow transition, red clear with pedestrian crossing" width="100%"/>
   </a>
   <br/>
-  <sub><strong>Live Seattle dashcam preview (2.8× accelerated full 62 s sequence)</strong> — click video to open the full 1080p 30 fps H.264 recording</sub>
+  <sub><strong>Real-world urban dashcam preview (2.8× accelerated full 62 s sequence)</strong> — click video to open the full 1080p 30 fps H.264 recording</sub>
 </p>
 
 <table width="100%">
@@ -48,13 +48,13 @@ Real 4K dashcam footage captured at an urban intersection in Seattle (15:13:24 t
   <tbody>
     <tr>
       <td align="center">
-        <a href="demo/civicsense_realworld_seattle_demo.mp4">
+        <a href="demo/civicsense_realworld_demo.mp4">
           <img src="demo/shot_realworld_green_hold.jpg" alt="Green light hold while exit lane is full" width="100%"/>
         </a>
         <br/><sub>Ego holds 32 s at stop line while 7–8 vehicles block far-side exit lane</sub>
       </td>
       <td align="center">
-        <a href="demo/civicsense_realworld_seattle_demo.mp4">
+        <a href="demo/civicsense_realworld_demo.mp4">
           <img src="demo/shot_realworld_red_clear.jpg" alt="Signal turns red with intersection kept clear" width="100%"/>
         </a>
         <br/><sub>Crosswalk remains open for pedestrian crossing as signal transitions red</sub>
@@ -63,7 +63,7 @@ Real 4K dashcam footage captured at an urban intersection in Seattle (15:13:24 t
   </tbody>
 </table>
 
-- **Full 1080p real-world demo (62 s, H.264):** [`demo/civicsense_realworld_seattle_demo.mp4`](demo/civicsense_realworld_seattle_demo.mp4)
+- **Full 1080p real-world demo (62 s, H.264):** [`demo/civicsense_realworld_demo.mp4`](demo/civicsense_realworld_demo.mp4)
 - **Additional real-footage demos:** [`demo/civicsense_intersection_demo.mp4`](demo/civicsense_intersection_demo.mp4) · [`demo/civicsense_kitti_demo.mp4`](demo/civicsense_kitti_demo.mp4)
 
 ---
@@ -488,7 +488,7 @@ cd driving-civicsense-vision-model
 ./scripts/download_test_model.sh
 
 # Run inference and visualization on a local video
-cargo run -- run --source demo/civicsense_realworld_seattle_demo.mp4 --visualize
+cargo run -- run --source demo/civicsense_realworld_demo.mp4 --visualize
 ```
 
 ### 2. Use the Standalone Kinematic Decision Engine
