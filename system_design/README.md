@@ -1,15 +1,12 @@
 # System Design: Driving CivicSense Vision Model
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue?style=flat-square)](../LICENSE)
-[![Paper](https://img.shields.io/badge/Paper-Intersection%20Blockage-8A2BE2?style=flat-square)](https://arpanpathak.github.io/driving-civicsense-vision-model/)
-[![NVIDIA Jetson](https://img.shields.io/badge/NVIDIA-Jetson%20Orin%20Nano%20Super-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/)
-[![Hardware](https://img.shields.io/badge/Hardware%20on-Amazon-FF9900?style=flat-square&logo=amazon&logoColor=white&labelColor=232F3E)](#8-required-hardware--accessories)
-[![Amazon MLU](https://img.shields.io/badge/CV%20Learned%20at-Amazon%20MLU-FF9900?style=flat-square&logo=amazon&logoColor=white&labelColor=232F3E)](#9-credits--amazon-mlu)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-2e8b57?style=for-the-badge&logo=gnu&logoColor=white)](../LICENSE)
+[![Research Paper](https://img.shields.io/badge/Paper-Intersection%20Blockage-14508c?style=for-the-badge&logo=readthedocs&logoColor=white)](https://arpanpathak.github.io/driving-civicsense-vision-model/)
+[![NVIDIA Jetson](https://img.shields.io/badge/NVIDIA-Jetson%20Orin%20Nano%20Super-76b900?style=for-the-badge&logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/)
+[![Hardware BOM](https://img.shields.io/badge/Hardware-Bill%20of%20Materials-4c566a?style=for-the-badge&logo=raspberrypi&logoColor=white)](#8-required-hardware--accessories)
+[![Amazon MLU](https://img.shields.io/badge/CV%20Curriculum-Amazon%20MLU-232f3e?style=for-the-badge&logo=amazon&logoColor=ff9900)](#9-credits--amazon-mlu)
 
-A **camera-only, edge-native AI system** that detects vehicles, tracks them across
-lanes, reasons about the *dilemma zone* and blocked-box scenarios with a deterministic
-kinematic decision engine, and issues prioritized warnings. **Entirely on-device, with
-zero cloud dependency.** No video ever leaves the vehicle.
+A **camera-only, edge-native AI perception and decision system** that detects vehicles and traffic signals, tracks agents across lanes, evaluates the dilemma zone and blocked-box kinematics through a deterministic Rust decision engine, and emits prioritized safety alerts. Capture, perception, and reasoning run strictly on-device with zero cloud dependency; no video leaves the vehicle.
 
 - **PDF of this document:** [System-Design.pdf](System-Design.pdf)
 - **Diagram sources:** [`diagrams/`](diagrams/) (SVG + rendered PNG for every figure)

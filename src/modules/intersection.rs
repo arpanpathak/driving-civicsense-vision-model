@@ -391,7 +391,10 @@ mod tests {
         let a1 = analyzer.analyze(&frame(15.0), 20.0, 0.1);
         assert!(a1.is_empty(), "15% occupancy must be quiet");
         let a2 = analyzer.analyze(&frame(22.0), 20.0, 0.1);
-        assert!(a2.is_empty(), "smoothed occupancy still below filling threshold");
+        assert!(
+            a2.is_empty(),
+            "smoothed occupancy still below filling threshold"
+        );
         let a3 = analyzer.analyze(&frame(25.0), 20.0, 0.1);
         assert!(
             a3.iter()
@@ -417,13 +420,22 @@ mod tests {
         };
 
         let a1 = analyzer.analyze(&frame(35.0), 20.0, 0.1); // 35% > 30% → blocked
-        assert!(a1.iter().any(|a| matches!(a, IntersectionAlert::BlockedIntersection { .. })));
+        assert!(
+            a1.iter()
+                .any(|a| matches!(a, IntersectionAlert::BlockedIntersection { .. }))
+        );
         let a2 = analyzer.analyze(&frame(26.0), 20.0, 0.1); // dips to 26% (> 22%) → still blocked
-        assert!(a2.iter().any(|a| matches!(a, IntersectionAlert::BlockedIntersection { .. })));
+        assert!(
+            a2.iter()
+                .any(|a| matches!(a, IntersectionAlert::BlockedIntersection { .. }))
+        );
         let a3 = analyzer.analyze(&frame(10.0), 20.0, 0.1); // drops to 10% → cleared
         assert!(a3.is_empty());
         let a4 = analyzer.analyze(&frame(35.0), 20.0, 0.1); // back above → blocked again
-        assert!(a4.iter().any(|a| matches!(a, IntersectionAlert::BlockedIntersection { .. })));
+        assert!(
+            a4.iter()
+                .any(|a| matches!(a, IntersectionAlert::BlockedIntersection { .. }))
+        );
     }
 
     /// Forward congestion is a speed-independent measurement: it must fire

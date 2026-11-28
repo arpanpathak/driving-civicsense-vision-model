@@ -1,73 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="560" viewBox="0 0 1560 560" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 444" width="1140" height="444">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #1B1F27; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .subtitle { font-size: 12.5px; fill: #566070; }
+    .zone-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; }
+    .card-title { font-size: 12.8px; font-weight: 700; }
+    .card-body { font-size: 11px; fill: #566070; }
+    .card-mono { font-size: 10.5px; font-family: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace; fill: #1B1F27; font-weight: 500; }
+    .pill { font-size: 10.8px; font-weight: 700; letter-spacing: 0.3px; }
+    .pill-sm { font-size: 10.5px; font-weight: 600; }
+    .tag { font-size: 9.8px; font-weight: 700; letter-spacing: 0.25px; }
+    .edge-lbl { font-size: 10.2px; font-weight: 600; }
+    .footer { font-size: 11.2px; font-weight: 600; }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#111827"/>
-      <stop offset="1" stop-color="#0b1220"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
-    </marker>
+    <filter id="lift" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#1B2430" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2430" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1A5FC4"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B7A3A"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#9A5600"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BF3620"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6240C4"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0E7168"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#525C6B"/></marker>
   </defs>
-
-  <rect width="1560" height="560" fill="url(#bg)"/>
-
-  <!-- title -->
-  <text x="780" y="58" fill="#f9fafb" font-size="34" font-weight="bold" text-anchor="middle">CivicSense, Distributed Edge Pipeline</text>
-  <text x="780" y="92" fill="#9ca3af" font-size="20" text-anchor="middle">trigger → capture → infer → alert · 100% on-device, no cloud</text>
-
-  <!-- TIER 1 : PI PICO -->
-  <rect x="25" y="170" width="280" height="200" rx="14" fill="#111827" stroke="#f59e0b" stroke-width="3"/>
-  <text x="165" y="198" fill="#f59e0b" font-size="18" font-weight="bold" text-anchor="middle">TIER 1 · TRIGGER</text>
-  <text x="165" y="228" fill="#f9fafb" font-size="20" font-weight="bold" text-anchor="middle">Pi Pico (RP2040)</text>
-  <text x="165" y="258" fill="#d1d5db" font-size="17" text-anchor="middle">PIO state machines</text>
-  <text x="165" y="284" fill="#9ca3af" font-size="17" text-anchor="middle">PIR / button / ultrasonic</text>
-  <text x="165" y="310" fill="#9ca3af" font-size="17" text-anchor="middle">power-state control</text>
-  <text x="165" y="336" fill="#9ca3af" font-size="17" text-anchor="middle">LED / buzzer feedback</text>
-
-  <!-- TIER 2 : PI ZERO -->
-  <rect x="435" y="170" width="280" height="200" rx="14" fill="#111827" stroke="#3b82f6" stroke-width="3"/>
-  <text x="575" y="198" fill="#3b82f6" font-size="18" font-weight="bold" text-anchor="middle">TIER 2 · CAPTURE &amp; STREAM</text>
-  <text x="575" y="228" fill="#f9fafb" font-size="20" font-weight="bold" text-anchor="middle">Raspberry Pi Zero 2 W</text>
-  <text x="575" y="258" fill="#d1d5db" font-size="17" text-anchor="middle">libcamera (IMX477 / IMX335)</text>
-  <text x="575" y="284" fill="#9ca3af" font-size="17" text-anchor="middle">MJPEG / H.264 encode</text>
-  <text x="575" y="310" fill="#9ca3af" font-size="17" text-anchor="middle">Rust / Go stream daemon</text>
-  <text x="575" y="336" fill="#9ca3af" font-size="17" text-anchor="middle">wake on trigger, sleep idle</text>
-
-  <!-- TIER 3 : THE BRAIN -->
-  <rect x="845" y="170" width="280" height="200" rx="14" fill="#111827" stroke="#10b981" stroke-width="3"/>
-  <text x="985" y="198" fill="#10b981" font-size="18" font-weight="bold" text-anchor="middle">TIER 3 · THE BRAIN</text>
-  <text x="985" y="228" fill="#f9fafb" font-size="19" font-weight="bold" text-anchor="middle">Pi 5 + Hailo-8L / Desktop GPU</text>
-  <text x="985" y="258" fill="#d1d5db" font-size="17" text-anchor="middle">YOLOv8/v11 ONNX (INT8)</text>
-  <text x="985" y="284" fill="#9ca3af" font-size="17" text-anchor="middle">NMS → Deep SORT → Kalman</text>
-  <text x="985" y="310" fill="#9ca3af" font-size="17" text-anchor="middle">Intersection / Lane / Signal</text>
-  <text x="985" y="336" fill="#9ca3af" font-size="17" text-anchor="middle">Alert Priority Engine</text>
-
-  <!-- TIER 4 : KMP COMPANION -->
-  <rect x="1255" y="170" width="280" height="200" rx="14" fill="#111827" stroke="#a855f7" stroke-width="3"/>
-  <text x="1395" y="198" fill="#a855f7" font-size="18" font-weight="bold" text-anchor="middle">TIER 4 · COMPANION</text>
-  <text x="1395" y="228" fill="#f9fafb" font-size="20" font-weight="bold" text-anchor="middle">Kotlin Multiplatform</text>
-  <text x="1395" y="258" fill="#d1d5db" font-size="17" text-anchor="middle">Android · Jetpack Compose</text>
-  <text x="1395" y="284" fill="#9ca3af" font-size="17" text-anchor="middle">iOS · SwiftUI</text>
-  <text x="1395" y="310" fill="#9ca3af" font-size="17" text-anchor="middle">live alerts, violations, maps</text>
-  <text x="1395" y="336" fill="#9ca3af" font-size="17" text-anchor="middle">gRPC + Bluetooth mesh</text>
-
-  <!-- arrows between tiers (centered on the box midline y=270) -->
-  <line x1="313" y1="270" x2="427" y2="270" stroke="#6b7280" stroke-width="6" marker-end="url(#arrow)"/>
-  <line x1="723" y1="270" x2="837" y2="270" stroke="#6b7280" stroke-width="6" marker-end="url(#arrow)"/>
-  <line x1="1133" y1="270" x2="1247" y2="270" stroke="#6b7280" stroke-width="6" marker-end="url(#arrow)"/>
-
-  <!-- arrow labels, below the lines, fully inside the wide gaps -->
-  <text x="370" y="294" fill="#9ca3af" font-size="14" text-anchor="middle">GPIO trigger</text>
-  <text x="780" y="294" fill="#9ca3af" font-size="14" text-anchor="middle">UDP frames</text>
-  <text x="1190" y="294" fill="#9ca3af" font-size="14" text-anchor="middle">gRPC alerts</text>
-
-  <!-- dashed control channel back to pico -->
-  <path d="M 985 370 L 985 455 L 165 455 L 165 382" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrowGreen)"/>
-  <text x="575" y="440" fill="#6ee7b7" font-size="15" text-anchor="middle">ack / re-trigger, control channel</text>
-
-  <!-- footer -->
-  <text x="780" y="520" fill="#6b7280" font-size="18" text-anchor="middle">every hop stays on your network, frames never leave the car</text>
+  <rect x="1" y="1" width="1138" height="442" rx="16" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1.2"/><text x="28" y="38" class="title">CivicSense Deployment Topologies</text><text x="28" y="58" class="subtitle">Single-board Jetson Orin deployment (recommended) versus modular multi-board fallback over an in-vehicle hotspot</text><rect x="955" y="20" width="157" height="26" rx="13" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="1"/><text x="1033.5" y="37" text-anchor="middle" class="pill" fill="#1B7A3A">ZERO SUBSCRIPTION</text><line x1="28" y1="72" x2="1112" y2="72" stroke="#DCE0E7" stroke-width="1"/><rect x="24" y="86" width="1092" height="134" rx="14" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="1.2"/><text x="40" y="108" class="zone-lbl" fill="#1B7A3A">Recommended · Single-Board Deployment (Zero Network Hops)</text><g filter="url(#lift)"><rect x="42" y="118" width="232" height="88" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 54,118 L 262,118 Q 274,118 274,122 L 274,123 L 42,123 L 42,122 Q 42,118 54,118 Z" fill="#1A5FC4"/></g><rect x="54" y="132" width="26" height="26" rx="7" fill="#E8F0FE"/><g transform="translate(57.5,135.5) scale(0.79)" fill="#1A5FC4"><path d="M14.67 6v4.5c0 .55-.45 1-1 1h-3.33c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h3.33c.55 0 1 .45 1 1zm2 5.5H20c.55 0 1-.45 1-1V6c0-.55-.45-1-1-1h-3.33c-.55 0-1 .45-1 1v4.5c0 .55.44 1 1 1zm-2 6.5v-4.5c0-.55-.45-1-1-1h-3.33c-.55 0-1 .45-1 1V18c0 .55.45 1 1 1h3.33c.55 0 1-.45 1-1zm1-4.5V18c0 .55.45 1 1 1H20c.55 0 1-.45 1-1v-4.5c0-.55-.45-1-1-1h-3.33c-.56 0-1 .45-1 1zm-8.34-1H4c-.55 0-1 .45-1 1V18c0 .55.45 1 1 1h3.33c.55 0 1-.45 1-1v-4.5c0-.55-.44-1-1-1zm1-2V6c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v4.5c0 .55.45 1 1 1h3.33c.56 0 1-.45 1-1z"/></g><text x="88" y="149.5" class="card-title">CSI Camera Sensor</text><text x="56" y="173" class="card-body">IMX219 / IMX477 / IMX462</text><text x="56" y="190.5" class="card-body">Direct MIPI CSI-2 capture</text><g filter="url(#lift)"><rect x="342" y="118" width="424" height="88" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 354,118 L 754,118 Q 766,118 766,122 L 766,123 L 342,123 L 342,122 Q 342,118 354,118 Z" fill="#1B7A3A"/></g><rect x="354" y="132" width="26" height="26" rx="7" fill="#E4F5E9"/><g transform="translate(357.5,135.5) scale(0.79)" fill="#1B7A3A"><path d="M22 8c0-.55-.45-1-1-1h-1V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1V9h1c.55 0 1-.45 1-1zm-5 11H5c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zM6.5 13h4c.28 0 .5.22.5.5v3c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5v-3c0-.28.22-.5.5-.5zm6-6h3c.28 0 .5.22.5.5v2c0 .28-.22.5-.5.5h-3c-.28 0-.5-.22-.5-.5v-2c0-.28.22-.5.5-.5zm-6 0h4c.28 0 .5.22.5.5v4c0 .28-.22.5-.5.5h-4c-.28 0-.5-.22-.5-.5v-4c0-.28.22-.5.5-.5zm6 4h3c.28 0 .5.22.5.5v5c0 .28-.22.5-.5.5h-3c-.28 0-.5-.22-.5-.5v-5c0-.28.22-.5.5-.5z"/></g><text x="388" y="149.5" class="card-title">NVIDIA Jetson Orin Nano Super / NX</text><text x="356" y="173" class="card-body">67 INT8 TOPS · 8 GB unified RAM · 7–15 W USB-C</text><text x="356" y="190.5" class="card-mono">YOLO INT8 + Deep SORT + Kinematic Rust Engine</text><rect x="696" y="178" width="58" height="19" rx="9.5" fill="#E4F5E9" stroke="#BCE4C8" stroke-width="0.8"/><text x="725.0" y="191" text-anchor="middle" class="tag" fill="#1B7A3A">~12 ms</text><g filter="url(#lift)"><rect x="834" y="118" width="264" height="88" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 846,118 L 1086,118 Q 1098,118 1098,122 L 1098,123 L 834,123 L 834,122 Q 834,118 846,118 Z" fill="#6240C4"/></g><rect x="846" y="132" width="26" height="26" rx="7" fill="#EFE9FD"/><g transform="translate(849.5,135.5) scale(0.79)" fill="#6240C4"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></g><text x="880" y="149.5" class="card-title">KMP Mobile Companion</text><text x="848" y="173" class="card-body">Android Compose / iOS SwiftUI</text><text x="848" y="190.5" class="card-mono">gRPC :50051 (Local LAN)</text><line x1="274" y1="162" x2="340" y2="162" stroke="#1A5FC4" stroke-width="1.8" marker-end="url(#arr-blue)"/><text x="307.0" y="154.0" text-anchor="middle" class="edge-lbl" fill="#1A5FC4">MIPI CSI-2</text><line x1="766" y1="162" x2="832" y2="162" stroke="#1B7A3A" stroke-width="1.8" marker-end="url(#arr-green)"/><text x="799.0" y="154.0" text-anchor="middle" class="edge-lbl" fill="#1B7A3A">gRPC</text><rect x="24" y="236" width="1092" height="150" rx="14" fill="#E8F0FE" stroke="#C2D7FA" stroke-width="1.2" stroke-dasharray="6,4"/><text x="40" y="258" class="zone-lbl" fill="#1A5FC4">Distributed Commodity Fallback · Modular Multi-Board Topology (&lt; 20 W Total)</text><g filter="url(#lift)"><rect x="42" y="268" width="224" height="104" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 54,268 L 254,268 Q 266,268 266,272 L 266,273 L 42,273 L 42,272 Q 42,268 54,268 Z" fill="#525C6B"/></g><rect x="54" y="282" width="26" height="26" rx="7" fill="#F1F3F6"/><g transform="translate(57.5,285.5) scale(0.79)" fill="#525C6B"><path d="M10.67 21c-.35 0-.62-.31-.57-.66L11 14H7.5c-.88 0-.33-.75-.31-.78 1.26-2.23 3.15-5.53 5.65-9.93a.577.577 0 0 1 1.07.37l-.9 6.34h3.51c.4 0 .62.19.4.66-3.29 5.74-5.2 9.09-5.75 10.05-.1.18-.29.29-.5.29z"/></g><text x="88" y="299.5" class="card-title">1. Pi Pico (Optional)</text><text x="56" y="323" class="card-body">RP2040 PIO state machine</text><text x="56" y="340.5" class="card-body">GPIO motion / power wake</text><text x="56" y="358.0" class="card-mono">&lt; 0.5 W always-on</text><g filter="url(#lift)"><rect x="312" y="268" width="236" height="104" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 324,268 L 536,268 Q 548,268 548,272 L 548,273 L 312,273 L 312,272 Q 312,268 324,268 Z" fill="#0E7168"/></g><rect x="324" y="282" width="26" height="26" rx="7" fill="#DFF4F2"/><g transform="translate(327.5,285.5) scale(0.79)" fill="#0E7168"><path d="M15 22h4c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2h-1v-2c0-1.1-.9-2-2-2h-3V9h1c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h1v2H8c-1.1 0-2 .9-2 2v2H5c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2H8v-2h8v2h-1c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2z"/></g><text x="358" y="299.5" class="card-title">2. Pi Zero 2 W</text><text x="326" y="323" class="card-body">civicsense-pi-stream (Rust)</text><text x="326" y="340.5" class="card-body">Arducam IMX335 MJPEG</text><text x="326" y="358.0" class="card-mono">~1 W · ~50 MB RAM</text><g filter="url(#lift)"><rect x="594" y="268" width="240" height="104" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 606,268 L 822,268 Q 834,268 834,272 L 834,273 L 594,273 L 594,272 Q 594,268 606,268 Z" fill="#9A5600"/></g><rect x="606" y="282" width="26" height="26" rx="7" fill="#FFF2DC"/><g transform="translate(609.5,285.5) scale(0.79)" fill="#9A5600"><path d="M14 9h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1zm-1 4h-2v-2h2v2zm8-3c0-.55-.45-1-1-1h-1V7c0-1.1-.9-2-2-2h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1h-2V4c0-.55-.45-1-1-1s-1 .45-1 1v1H7c-1.1 0-2 .9-2 2v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2H4c-.55 0-1 .45-1 1s.45 1 1 1h1v2c0 1.1.9 2 2 2h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2v1c0 .55.45 1 1 1s1-.45 1-1v-1h2c1.1 0 2-.9 2-2v-2h1c.55 0 1-.45 1-1s-.45-1-1-1h-1v-2h1c.55 0 1-.45 1-1zm-5 7H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/></g><text x="640" y="299.5" class="card-title">3. Edge Inference Node</text><text x="608" y="323" class="card-body">Pi 5 + Hailo-8L or GPU</text><text x="608" y="340.5" class="card-body">Candle / ONNX YOLO + Rules</text><text x="608" y="358.0" class="card-mono">8 W · ~18 ms INT8</text><g filter="url(#lift)"><rect x="880" y="268" width="218" height="104" rx="12" fill="#FFFFFF" stroke="#DCE0E7" stroke-width="1"/><path d="M 892,268 L 1086,268 Q 1098,268 1098,272 L 1098,273 L 880,273 L 880,272 Q 880,268 892,268 Z" fill="#6240C4"/></g><rect x="892" y="282" width="26" height="26" rx="7" fill="#EFE9FD"/><g transform="translate(895.5,285.5) scale(0.79)" fill="#6240C4"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></g><text x="926" y="299.5" class="card-title">4. Phone Companion</text><text x="894" y="323" class="card-body">civicsense-companion</text><text x="894" y="340.5" class="card-body">Alert HUD + Telemetry</text><text x="894" y="358.0" class="card-mono">gRPC / UDP Broadcast</text><line x1="266" y1="320" x2="310" y2="320" stroke="#525C6B" stroke-width="1.8" marker-end="url(#arr-gray)"/><text x="288.0" y="312.0" text-anchor="middle" class="edge-lbl" fill="#525C6B">GPIO</text><line x1="548" y1="320" x2="592" y2="320" stroke="#0E7168" stroke-width="1.8" marker-end="url(#arr-teal)"/><text x="570.0" y="312.0" text-anchor="middle" class="edge-lbl" fill="#0E7168">MJPEG</text><line x1="834" y1="320" x2="878" y2="320" stroke="#9A5600" stroke-width="1.8" marker-end="url(#arr-amber)"/><text x="856.0" y="312.0" text-anchor="middle" class="edge-lbl" fill="#9A5600">gRPC</text><rect x="28" y="402" width="1084" height="28" rx="8" fill="#DFF4F2" stroke="#B2E3DD" stroke-width="1"/><text x="570.0" y="420" text-anchor="middle" class="footer" fill="#0E7168">All network hops stay strictly inside the vehicle hotspot — zero cellular uplink required</text>
 </svg>
